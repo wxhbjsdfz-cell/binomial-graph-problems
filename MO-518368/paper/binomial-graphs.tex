@@ -1,0 +1,170 @@
+\def\Problem{518368}
+\def\PaperTitle{When do binomial equations define a non-bipartite graph?}
+\input{layout.tex}
+\begin{document}
+\titleblock{When do binomial equations define\\[3pt] a non-bipartite graph?}
+
+\key{Abstract.} A symmetric, loopless projection of a binomial system over
+$\RN$ can contain an odd cycle exactly when a prime square divides $N$.
+Two equations with one auxiliary variable then give a triangle. Without
+auxiliary variables every such graph is bipartite, even for nonsquarefree
+$N$. The proof of the obstruction multiplies solutions along odd walks
+and works in the presence of zero divisors.
+
+\sect{1 \quad The question and the classification}
+Let $N\ge1$, $R=\RN$. A term is a constant times a product of nonnegative
+powers of variables. A binomial equation here means $s=t$ for terms
+$s,t$, including a zero term. For a finite system $S$ let
+\[
+ J(u,v)\ \Longleftrightarrow\ \exists y\in R^k\quad S(u,v,y).
+\]
+We require symmetry and the absence of \emph{all} diagonal pairs.
+The vertices are all residues. Deleting loops after taking the projection
+would change the question posed by joro [1].
+
+\key{Theorem 1.} There exists such a non-bipartite graph if and only if
+$N$ is not squarefree. In that case the minimum $k$ is one.
+
+The modulus classification already appears in siddsg7 [4], with a six-variable construction. We give a direct odd-walk argument and determine the exact minimum number of auxiliary variables.
+
+\sect{2 \quad A triangle from any prime square}
+Write $N=bp^2$ with $p$ prime. No coprimality between $b$ and $p$ is
+required. Take a single hidden variable $w$ and impose
+\begin{equation}
+ uvw=p,\qquad bu^3v^2=-bu^2v^3.
+\end{equation}
+The second equation says $b(uv)^2(u+v)=0$, so the relation is symmetric.
+On a loop $u=v$, the first equation prevents $p\mid u$, by reduction
+modulo $p^2$. The second would give $p^2\mid 2u^5$, hence $p^2\mid 2$,
+a contradiction. In cancelling $b$ we use integer divisibility by
+$bp^2$, never inversion of $b$ in $R$.
+
+The distinct vertices $1,-1,p$ form a triangle. Use the witnesses
+\[
+ (u,v,w)=(1,-1,-p),\quad (-1,p,-1),\quad (p,1,1).
+\]
+On the first edge
+$u+v=0$, and on the other two $b(uv)^2=0$.\finish
+
+\key{Exact chromatic number.} Give multiples of $p$ a third colour.
+For all other vertices use the two halves of the least residues modulo
+$p^2$. An edge cannot join two multiples of $p$. Between two
+$p$-units, (1) forces opposite residues modulo $p^2$, which lie in
+different halves since $p^2\nmid 2u$. Hence the graph is 3-chromatic.
+At $N=4$ it is precisely a triangle on $1,2,3$ and an isolated zero.
+
+\newpage
+\sect{3 \quad Odd walks over squarefree moduli}
+Suppose $N$ is squarefree. Put $M=N!$. For every $x\in R$,
+\begin{equation}
+ x^M x=x.
+\end{equation}
+Indeed, modulo any prime $p\mid N$ the assertion holds at zero, and
+otherwise follows from Fermat's theorem since $p-1\mid M$.
+Squarefreeness combines these congruences. The identity also holds
+in the one-element ring for $N=1$.
+
+\key{Lemma 2.} Apply the following operation coordinatewise to four
+solutions of the same system, including their auxiliary coordinates.
+The result is a solution.
+\[
+ F(x,y,z,w)=xyz(xw)^{M-1}.
+\]
+\emph{Proof.} Multiplication in $R$ is commutative, so $F$ respects
+coordinatewise multiplication. It also fixes every constant on the
+diagonal, since $F(r,r,r,r)=r^{2M+1}=r$ by two applications of (2).
+It therefore commutes with evaluating any term. Applying it to both
+sides of each equation proves the claim. In particular the same closure
+holds for $J$, by choosing witnesses separately for the four input
+pairs.\finish
+
+\key{Lemma 3.} If $J$ is symmetric, every odd walk from $a$ to $d$
+gives an edge $(at,dt)$ for some $t\in R$.
+
+\emph{Proof.} For one edge take $t=1$. Otherwise write the walk as
+$a,b,c,\ldots,d$. Inductively the remaining odd walk gives an edge
+$(cs,ds)$. In the order shown, apply Lemma 2 to
+\[
+ (a,b),\quad(b,c),\quad(cs,ds),\quad(b,a).
+\]
+The last edge is available by symmetry. The two new coordinates are
+\[
+ abc s(ab)^{M-1},\qquad bcds(ba)^{M-1}.
+\]
+Thus $t=bcs(ab)^{M-1}$ works. It may be zero.\finish
+
+With $a=d$ the new edge is a loop. A loopless graph therefore has no
+odd closed walk. To obtain a two-colouring, in each connected component
+choose a root and colour by the parity of the length of a walk from
+that root. Different parities for the same vertex would give an odd
+closed walk on reversing one walk. Adjacent vertices have opposite
+colours. This proves the squarefree obstruction.
+
+\sect{4 \quad Why a witness is necessary}
+\key{Proposition 4.} For every $N\ge1$, a symmetric loopless relation
+defined by binomial equations in $u,v$ alone is bipartite.
+
+For $N=1$ or an empty relation this is immediate. Otherwise write $N$
+as a product of pairwise coprime maximal prime powers. By the Chinese
+remainder theorem the relation is the product of its local relations.
+Each is nonempty and symmetric, since it is the image of the full
+relation. Some factor is loopless, since local loops would combine to
+a global one. A colouring of that factor pulls back to $R$.
+
+\newpage
+\sect{4.1 \quad The local argument}
+Work in $B=\ZZ/p^e\ZZ$ at such a factor. Let $\nu$ be the truncated
+$p$-adic valuation, with $\nu(0)=e$. As $(0,0)$ fails, some equation
+has a nonzero constant on one side. Nonemptiness rules out two unequal
+constants. Thus, up to exchanging sides, the equation is
+\[
+ c u^i v^j=d,\qquad d\ne0,\quad i+j>0.
+\]
+By symmetry it holds in both orders. Neither endpoint can be zero.
+Taking valuations gives
+\[
+ (i+j)(\nu(u)+\nu(v))=2(\nu(d)-\nu(c)).
+\]
+The sum of endpoint valuations is constant. On an odd closed walk
+all valuations must therefore have a common value $r<e$.
+
+Write each vertex on this walk as $p^r x$ with $x\in B^\times$.
+Substitute $u=p^r x,\ v=p^r y$ in every equation and absorb the powers
+of $p$ into the coefficients. Each equation now has the form
+$\alpha L(x,y)=\beta H(x,y)$ for multiplicative maps $L,H$ into
+$B^\times$. Its solution set on units is closed under $X Y^{-1} Z$
+coordinatewise. Indeed $L/H$ is multiplicative, and if
+$\alpha z_i=\beta$ for three unit values $z_i$, then
+$\alpha z_1z_2^{-1}z_3=\alpha z_2z_2^{-1}z_3=\beta$.
+No coefficient has been cancelled.
+
+For three successive edges with lifted vertices $x,y,z,w$, use
+$(x,y),(z,y),(z,w)$ in this operation. This yields $(x,w)$, shortening
+the walk by two edges. An odd closed walk would reduce to a loop,
+which projects back to a loop in $B$. This proves Proposition 4 and
+completes Theorem 1.\finish
+
+\sect{5 \quad Scope and verification}
+The graph problem concerns projected relations. A related complexity
+question, solvability of systems over finite semigroups, is treated in
+[2]. The two-colouring by opposite residues in [3] also applies to
+the unit part of (1).
+
+The Lean 4 theorem \texttt{BinomialGraphs.main} verifies the existence
+equivalence of Theorem 1, including the Boolean colouring formulation.
+The minimum-witness lower bound and the exact three-colouring are
+additional arguments on paper. Independent Python evaluation checked
+all 42 choices $(N,p)$ with $N\le100$ and $p^2\mid N$, covering
+12,556,865 triples. Sources and tests are in \repo. This preprint has
+not undergone peer review.
+
+\sect{References}
+{\small
+[1] joro. \emph{Non-bipartite graphs from binomial polynomials over finite rings}.
+\question, 2 December 2026.\par
+[2] O. Klíma, P. Tesson and D. Thérien. Dichotomies in the complexity of solving systems
+of equations over finite semigroups. \emph{Theory Comput. Syst.} 40 (2007), 263--297.
+\href{https://doi.org/10.1007/s00224-005-1279-2}{doi:10.1007/s00224-005-1279-2}.\par
+[3] Wojowu. \href{https://mathoverflow.net/a/518329}{Answer 518329} to MathOverflow 518327 (2026).\par}
+{\small [4] siddsg7. \href{https://gist.github.com/siddsg7/5326ad229bf0998fd53022db99105dbc}{Which moduli admit a nonbipartite binomial graph?} GitHub Gist, 2 December 2026.}
+\end{document}

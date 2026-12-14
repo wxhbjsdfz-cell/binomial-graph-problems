@@ -1,0 +1,101 @@
+\def\Problem{518349}
+\def\PaperTitle{Two-colouring product-power graphs by local divisibility}
+\input{layout.tex}
+\begin{document}
+\titleblock{Two-colouring product-power graphs\\[3pt] by local divisibility}
+
+\key{Abstract.} We revisit joro's question [1] on graphs defined by
+$(uv)^D=w$ and $w^{D_2}=-A$ modulo $N$. The negative answer to both
+parts was given by siddsg7 [2]. We derive the result using a four-entry
+divisibility argument and give an algorithm that returns either a loop
+or a two-colouring without generating the edges.
+
+\sect{1 \quad The relation}
+Fix positive integers $N,D,D_2,A$. Set $k=DD_2$ and $c=-A$ in
+$R=\RN$. Since the witness $w$ is unique, the relation is exactly
+\[
+ J(u,v)\quad\Longleftrightarrow\quad u^k v^k=c.
+\]
+\key{Theorem 1.} If $J$ has no loops, there exists a map
+$f:R\to\{0,1\}$ such that $J(u,v)$ implies $f(u)\ne f(v)$.
+
+When $N=1$ there is a loop. Otherwise use the Chinese remainder
+theorem to write $R$ as a product of its prime-power factors. If
+there were a loop in every factor, the local loop vertices would
+combine to a loop modulo $N$. Hence in the loopless case at least one
+factor $q=p^e$ is loopless. Every edge projects to an edge there, so a
+local two-colouring suffices. In this factor $c\ne0$, as zero would
+otherwise carry a loop.
+
+\sect{2 \quad Shortening a three-edge walk}
+Write $a,b,s,d$ for the $k$-th powers along a three-edge walk modulo
+$q$. Thus $ab=sb=sd=c$. Subtracting gives
+\[
+ (a-s)b=0,\qquad s(d-b)=0.
+\]
+\key{Crossing lemma.} In $\ZZ/q\ZZ$, if $AB=CD=0$, then $AD=0$ or
+$CB=0$. Indeed, put $\nu(x)=\min(e,v_p(x))$ with $\nu(0)=e$.
+The two products give a total valuation of at least $2e$ across all
+four factors. Pairing them the other way leaves at least one pair
+with sum at least $e$.\finish
+
+Apply this to $A=a-s,B=b,C=s,D=d-b$. The alternative $sb=0$ is
+excluded by $c\ne0$, so $(a-s)(d-b)=0$ and
+\[
+ ad=(a-s)(d-b)+ab+sd-sb=c.
+\]
+Thus the endpoints are adjacent. Each odd closed walk shortens by
+two edges until a loop remains. This is impossible. Parity of distance
+from a chosen vertex of each component gives a two-colouring, proving
+Theorem 1. In fact any two vertices in opposite classes of a connected
+component are adjacent, since a path between them has odd length.\finish
+
+\newpage
+\sect{3 \quad Constructing colours without listing edges}
+For a loopless factor $q=p^e$ take the representative $0<c<q$.
+For a vertex $u$, write $y=u^k\bmod q$, $g=\gcd(y,q)$ and
+$m=\gcd(c,q)$. If $g\nmid c$, the vertex is isolated and can receive
+colour zero. Otherwise put $h=m/g$. Define two ordered pairs
+\[
+ L(u)=(g,\ y\bmod(q/h)),\qquad
+ T(u)=\bigl(h,\ (c/g)(y/g)^{-1}\bmod(q/g)\bigr).
+\]
+The inverse exists modulo $q/g$ since $g=\gcd(y,q)$. Compare pairs
+lexicographically, using least nonnegative residues. Set
+$f(u)=[L(u)>T(u)]$.
+
+\key{Correctness.} If $v$ is adjacent, set $z=v^k\bmod q$. Since
+$yz=c\ne0$ modulo $q$, the sum of the valuations of $y,z$ is
+$\nu(c)<e$. Thus $\gcd(z,q)=h$. Dividing the congruence by $g$
+now gives $L(v)=T(u)$, and symmetrically $L(u)=T(v)$. Equality of
+$L(u)$ and $T(u)$ would force $g=h$ and
+$y\equiv(c/g)(y/g)^{-1}\pmod{q/g}$. Multiplication by $y/g$ and
+then by $g$ gives $y^2\equiv c\pmod q$, a loop. The pairs therefore
+switch in strict order on every edge.\finish
+
+The program scans each maximal prime power for a root of $x^{2k}=c$.
+If all have roots it combines them by the Chinese remainder theorem.
+Otherwise it tabulates the colours for the first loopless factor $q$.
+The colour of $u$ modulo $N$ is the table entry at $u\bmod q$.
+Given the factorization, the scan uses at most $\sum_{q\parallel N} q$
+modular exponentiations, where the sum is over maximal prime powers.
+The colour table takes at most $q$ further exponentiations and $O(q)$
+gcd and modular inverse operations.
+
+\key{Example.} For $N=72$, $D=D_2=1$, $A=54$, the factor $8$ has
+$c=2$. Only residues $2,6$ get colour one. For $N=72$, $D=2$,
+$D_2=3$, $A=8$, the program instead returns $u=v=w=64$, a loop.
+
+\sect{4 \quad Reproducibility}
+The Lean 4 theorem \texttt{ProductPowers.main} starts with the two
+original equations. It proves Theorem 1 using the crossing lemma and
+a colouring by ordered neighbour sets. The explicit arithmetic table
+is justified in Section 3. Independent tests checked the original
+equations for $1\le N\le60$, $1\le A\le N$, $1\le D,D_2\le3$. Of
+16,470 inputs, 4,836 gave a loop and 11,634 a colouring. See \repo.
+This preprint has not undergone peer review.
+
+\sect{References}
+{\small [1] joro. Product-power graph question. \question, 1 December 2026.\par
+[2] siddsg7. \href{https://gist.github.com/siddsg7/a71920d7ae9b024edef0acd4f9273635}{Every loopless product-power graph modulo an integer is bipartite}. GitHub Gist, 2 December 2026.\par}
+\end{document}
